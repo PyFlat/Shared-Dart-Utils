@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="688" height="207" viewBox="0 0 688 207">
+<rect width="688" height="207" rx="10" fill="#0d1117" stroke="#30363d"/>
+<circle cx="20" cy="18" r="6" fill="#ff5f57"/><circle cx="40" cy="18" r="6" fill="#febc2e"/><circle cx="60" cy="18" r="6" fill="#28c840"/>
+<g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="13">
+<text x="18" y="54" fill="#3fb950">[2026.11.28-14:02:11.512][INFO]&#160;&#160;&#160;&#160;&#160;[APP]&#160;&#160;&#160;&#160;&#160;&#160;Server&#160;started&#160;on&#160;port&#160;8080</text>
+<text x="18" y="75" fill="#39c5cf">[2026.11.28-14:02:11.530][DEBUG]&#160;&#160;&#160;&#160;[API]&#160;&#160;&#160;&#160;&#160;&#160;GET&#160;/users&#160;200</text>
+<text x="18" y="96" fill="#d29922">[2026.11.28-14:02:11.874][WARN]&#160;&#160;&#160;&#160;&#160;[DATABASE]&#160;Connection&#160;is&#160;slow</text>
+<text x="18" y="117" fill="#3fb950">[2026.11.28-14:02:12.774][INFO]&#160;&#160;&#160;&#160;&#160;[DATABASE]&#160;[&#160;&#160;1.24s&#160;|&#160;&#160;&#160;1244ms]&#160;Loading&#160;users</text>
+<text x="18" y="138" fill="#f85149">[2026.11.28-14:02:13.002][ERROR]&#160;&#160;&#160;&#160;[API]&#160;&#160;&#160;&#160;&#160;&#160;Upstream&#160;request&#160;timed&#160;out</text>
+<text x="18" y="159" fill="#bc8cff">[2026.11.28-14:02:13.120][CRITICAL]&#160;[SYNC]&#160;&#160;&#160;&#160;&#160;Lost&#160;connection&#160;to&#160;the&#160;queue</text>
+<text x="18" y="180" fill="#3fb950">[2026.11.28-14:02:13.410][INFO]&#160;&#160;&#160;&#160;&#160;[SYNC]&#160;&#160;&#160;&#160;&#160;Rebuilding&#160;leaderboards&#160;(3.4s)<tspan>&#160;</tspan><tspan>&#9608;<animate attributeName="opacity" values="1;0;1" dur="1.2s" repeatCount="indefinite"/></tspan></text>
+</g></svg>
