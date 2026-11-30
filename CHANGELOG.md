@@ -1,3 +1,11 @@
+## 0.0.15
+
+- `RateLimiter` only trusts `CF-Connecting-IP` and `X-Forwarded-For` from proxies in loopback and private networks,
+  otherwise the address of the connection counts. `X-Forwarded-For` is read from the right, skipping trusted proxies.
+  Pass `RateLimitKeys.ip(trustedProxies: RateLimitKeys.anyNetwork)` for the old behavior
+- Added `keyFromRequest` to `RateLimiter` with `RateLimitKeys.ip` and `RateLimitKeys.context`; `getIpFromRequest` is
+  deprecated
+
 ## 0.0.14
 
 - Added `mode` and `runImmediately` to `ScheduledTask` and `TaskManager.registerTasks` to register a list of tasks; the `registerTask` parameters still override them

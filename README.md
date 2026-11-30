@@ -16,7 +16,7 @@
 |---|---|
 | 📝 [**Logger**](#logger) | Service tags, colors, log files and live timers for slow work |
 | ⏱️ [**TaskManager**](#taskmanager) | Periodic jobs, on the main isolate or in a worker pool |
-| 🚦 [**RateLimiter**](#ratelimiter) | Per-IP limits for shelf requests |
+| 🚦 [**RateLimiter**](#ratelimiter) | Limits for shelf requests, per IP, per user or any key |
 | 📦 [**JsonResponse**](#jsonresponse) | Shelf responses with a JSON body in one call |
 | 🔍 [**Lint**](#lint) | Catches positional parameters that are easy to swap |
 
@@ -79,8 +79,22 @@ final limiter = RateLimiter(
 if (!limiter.allow(request)) return JsonResponse.tooManyRequests({'error': 'Slow down'});
 ```
 
-The client IP comes from `CF-Connecting-IP`, `X-Forwarded-For` or the connection. Those headers can be forged, so only
-trust them behind a proxy that sets them, or pass your own `getIpFromRequest`.
+By default it counts per client IP. Anyone can send `CF-Connecting-IP` and `X-Forwarded-For`, so they only count when
+the request comes from a trusted proxy, by default one in a loopback or private network, like Caddy in the same Docker
+network or `cloudflared` on the same machine. Otherwise the address of the connection counts. From `X-Forwarded-For`
+the last address that is not a trusted proxy is used.
+
+```dart
+keyFromRequest: RateLimitKeys.ip(trustedProxies: const [])                 // never trust the headers
+keyFromRequest: RateLimitKeys.ip(trustedProxies: const ['172.18.0.0/16'])  // only this network
+keyFromRequest: RateLimitKeys.context('user_id')                           // per user, from the request context
+keyFromRequest: (req) => 'global'                                          // one shared limit
+```
+
+A listener that clients in the LAN reach directly should trust no proxy, they could set the headers themselves.
+`RateLimitKeys.anyNetwork` restores the old behavior of trusting the headers from everyone.
+
+A request whose key is `null`, e.g. without a connection, is always refused.
 
 ## JsonResponse
 
