@@ -1,3 +1,7 @@
+## 0.0.16
+
+- Added `ScheduledTask.quiet` for frequent tasks: runs and skipped runs are not logged at all, not even to the file; errors still are
+
 ## 0.0.15
 
 - `RateLimiter` only trusts `CF-Connecting-IP` and `X-Forwarded-For` from proxies in loopback and private networks,

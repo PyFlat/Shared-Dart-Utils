@@ -8,6 +8,7 @@ class ScheduledTask<TContext extends TaskContext> {
   final String name;
   final Duration interval;
   final bool noPrint;
+  final bool quiet;
   final bool skipIfRunning;
   final bool requiresContext;
   final TaskMode mode;
@@ -21,6 +22,7 @@ class ScheduledTask<TContext extends TaskContext> {
     this.interval,
     FutureOr<dynamic> Function() this.task, {
     this.noPrint = false,
+    this.quiet = false,
     this.skipIfRunning = false,
     this.mode = TaskMode.main,
     this.runImmediately = false,
@@ -32,6 +34,7 @@ class ScheduledTask<TContext extends TaskContext> {
     this.interval,
     FutureOr<dynamic> Function(TContext context) this.contextTask, {
     this.noPrint = false,
+    this.quiet = false,
     this.skipIfRunning = false,
     this.mode = TaskMode.main,
     this.runImmediately = false,

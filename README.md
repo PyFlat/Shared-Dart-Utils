@@ -63,6 +63,7 @@ tasks.registerTasks([
 
 - **`TaskMode.isolate`** runs the job in a pool of 3 worker isolates, so heavy work never blocks the server
 - **`runImmediately`** runs once at registration, **`skipIfRunning`** prevents overlapping runs
+- **`quiet`** logs nothing but errors, for tasks that run every few seconds
 - **`onSuccess`** gets the result, **`onError`** returns `true` to mark an error as handled
 - **`ScheduledTask.withContext`** hands each run a fresh context, like an access token, from a `contextProvider`
 - **`runTaskImmediately`** for one-off jobs, **`dispose()`** to stop everything

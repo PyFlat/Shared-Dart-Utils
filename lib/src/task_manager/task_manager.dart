@@ -89,9 +89,10 @@ class TaskManager<TContext extends TaskContext> {
     String message,
     Future<T> Function() body, {
     bool noPrint = false,
+    bool quiet = false,
   }) {
     final logger = _logger;
-    if (logger == null) return body();
+    if (logger == null || quiet) return body();
     return logger.timed(message, body, level: LogLevel.debug, noPrint: noPrint);
   }
 
@@ -285,6 +286,7 @@ class TaskManager<TContext extends TaskContext> {
   void _run(ScheduledTask<TContext> task, TaskMode mode) {
     if ((task.skipIfRunning || mode == TaskMode.isolate) &&
         _running.contains(task.name)) {
+      if (task.quiet) return;
       _logger?.debug(
         'Skipped task "${task.name}", previous run still active',
         noPrint: task.noPrint,
@@ -309,6 +311,7 @@ class TaskManager<TContext extends TaskContext> {
             ? await task.contextTask!(context as TContext)
             : await task.task!(),
         noPrint: task.noPrint,
+        quiet: task.quiet,
       );
       _mainReceivePort.sendPort.send(
         TaskResult(
@@ -390,7 +393,7 @@ class TaskManager<TContext extends TaskContext> {
         }
 
         return await completer.future;
-      });
+      }, quiet: task.quiet);
     } catch (_) {}
   }
 

@@ -169,6 +169,45 @@ void main() {
     expect(started, greaterThan(1));
   });
 
+  test('quiet tasks log neither runs nor skips, only errors', () async {
+    final manager = TaskManager<_Ctx>(logger: _log, poolSize: 1);
+    addTearDown(manager.dispose);
+
+    final lines = <String>[];
+    final sub = _logger.logStream
+        .where((l) => l.contains('quietTask'))
+        .listen(lines.add);
+    addTearDown(sub.cancel);
+
+    var runs = 0;
+    final release = Completer<void>();
+    manager.registerTask(
+      ScheduledTask(
+        'quietTask',
+        const Duration(milliseconds: 20),
+        () async {
+          runs++;
+          if (runs == 1) await release.future;
+          if (runs == 3) throw StateError('boom');
+        },
+        skipIfRunning: true,
+        quiet: true,
+      ),
+      runImmediately: true,
+    );
+
+    await Future<void>.delayed(const Duration(milliseconds: 100));
+    release.complete();
+    await Future<void>.delayed(const Duration(milliseconds: 100));
+    manager.unregisterTask('quietTask');
+    await Future<void>.delayed(const Duration(milliseconds: 20));
+
+    expect(runs, greaterThanOrEqualTo(3));
+    expect(lines.where((l) => l.contains('Running task')), isEmpty);
+    expect(lines.where((l) => l.contains('Skipped task')), isEmpty);
+    expect(lines.where((l) => l.contains('Bad state: boom')), hasLength(1));
+  });
+
   group('registerTasks', () {
     late TaskManager<_Ctx> manager;
 
